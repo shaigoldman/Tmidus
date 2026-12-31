@@ -36,3 +36,6 @@
 
 .pasuk-divider{border:none;border-top:1px solid #d8d4c6;margin:16px 0}
 #pasuk-targum{font-size:24px;line-height:1.7;color:#3d4a3a}
+
+.cite{cursor:pointer;text-decoration:underline dotted #7a9cc6;text-underline-offset:4px;color:#2c4a7a}
+#pasuk-english{font-size:17px;line-height:1.55;color:#444;margin-top:12px;direction:ltr;text-align:left;font-family:Georgia,serif}
