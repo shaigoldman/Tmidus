@@ -33,3 +33,6 @@
 #pasuk-ref{font-size:15px;font-weight:700;color:#243d37;margin-bottom:10px}
 #pasuk-text{font-size:28px;line-height:1.7;color:#1d2b52}
 .pasuk-hint{margin-top:14px;font-size:13px;color:#888;text-align:center}
+
+.pasuk-divider{border:none;border-top:1px solid #d8d4c6;margin:16px 0}
+#pasuk-targum{font-size:24px;line-height:1.7;color:#3d4a3a}
