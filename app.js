@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id), STORE='tmidus-v3', V2='tmidus-v2', V1='tmidus-v1';
 const names=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שביעי'];
-const bookNames={Genesis:'ספר בראשית',Exodus:'ספר שמות',Leviticus:'ספר ויקרא',Numbers:'ספר במדבר',Deuteronomy:'ספר דברים'};
+const bookNames={Genesis:'בראשית',Exodus:'שמות',Leviticus:'ויקרא',Numbers:'במדבר',Deuteronomy:'דברים'};
 let data=[],rashi={},weekly=[],state={parsha:1,aliyah:0,mode:'mikra',trup:false,size:32,position:null,completed:{},legacyMarks:null,bookmarks:[]};
 let suppressCenter=false,frame=0,restoreToken=0,highlighted=null,fragments=null;
 try{let saved=JSON.parse(localStorage.getItem(STORE)||'null');if(!saved){let old=JSON.parse(localStorage.getItem(V2)||'null');if(old)saved={...old,mode:old.step===2?'targum':'mikra'};else{old=JSON.parse(localStorage.getItem(V1)||'null');if(old)saved={parsha:old.parsha,aliyah:old.aliyah,trup:old.trup,position:old.verse,legacyMarks:old.marks||{}}}}if(saved&&typeof saved==='object')state={...state,...saved}}catch(e){}
@@ -13,7 +13,7 @@ function current(){return data[state.parsha-1]}
 function stripTrup(s){return s.replace(/[\u0591-\u05af]/g,'')}
 function heb(n){if(n===15)return 'טו';if(n===16)return 'טז';let s='';for(const [v,c] of [[400,'ת'],[300,'ש'],[200,'ר'],[100,'ק'],[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[40,'מ'],[30,'ל'],[20,'כ'],[10,'י'],[9,'ט'],[8,'ח'],[7,'ז'],[6,'ו'],[5,'ה'],[4,'ד'],[3,'ג'],[2,'ב'],[1,'א']])while(n>=v){s+=c;n-=v}return s}
 function migrate(){if(!state.legacyMarks)return;for(const p of data)for(let i=0;i<7;i++){const a=p.aliyot[i];state.completed[`${p.id}:${i}`]=[0,1,2].map(n=>a.every(v=>{const mark=state.legacyMarks[`${p.book}:${v.c}:${v.v}`];return Array.isArray(mark)&&!!mark[n]}))}state.legacyMarks=null;save()}
-function syncControls(){if(!data.length)return;$('parsha').value=String(state.parsha);$('trup').checked=!!state.trup;$('aliyahSelect').value=String(state.aliyah);for(const m of ['mikra','targum','rashi'])$(m).setAttribute('aria-pressed',String(state.mode===m));const d=done();$('stepProgress').textContent=`חומש ${Number(d[0])+Number(d[1])}/2 · אונקלוס ${d[2]?'✓':'—'} · רש״י ${d[3]?'✓':'—'}`}
+function syncControls(){if(!data.length)return;$('parshaName').textContent=current().name+(weekly.includes(state.parsha)?' · השבוע':'');$('trup').checked=!!state.trup;$('aliyahSelect').value=String(state.aliyah);for(const m of ['mikra','targum','rashi'])$(m).setAttribute('aria-pressed',String(state.mode===m));const d=done();$('stepProgress').textContent=`חומש ${Number(d[0])+Number(d[1])}/2 · אונקלוס ${d[2]?'✓':'—'} · רש״י ${d[3]?'✓':'—'}`}
 function setHighlight(node,persist=true){if(!node)return;let c=Number(node.dataset.c),v=Number(node.dataset.v),a=Number(node.dataset.a),changed=!state.position||state.position.c!==c||state.position.v!==v||state.aliyah!==a;if(highlighted!==node){if(highlighted)highlighted.classList.remove('current-verse');node.classList.add('current-verse');highlighted=node}let aliyahChanged=state.aliyah!==a;state.aliyah=a;state.position={c,v};if(aliyahChanged)syncControls();if(changed&&persist)save()}
 // Measure wrapped verse fragments once after a layout change; scrolling reads
 // cached document coordinates, changing only the old/new highlight classes.
@@ -27,10 +27,10 @@ function render(position=null){if(!data.length)return;document.documentElement.s
 function navigate(a){if(a<0||a>6)return;const v=current().aliyot[a][0];state.aliyah=a;state.position={c:v.c,v:v.v};save();syncControls();restore(state.position)}
 function selectParsha(id){state.parsha=id;state.aliyah=0;state.position=null;save();render()}
 function selectMode(mode){if(state.mode===mode)return;captureCenter();let pos=state.position;state.mode=mode;save();render(pos)}
-function buildPicker(){const select=$('parsha');select.replaceChildren();for(const [book,label] of Object.entries(bookNames)){let group=document.createElement('optgroup');group.label=label;for(const p of data.filter(p=>p.book===book)){const o=document.createElement('option');o.value=p.id;o.textContent=p.name+(weekly.includes(p.id)?' · השבוע':'');group.append(o)}select.append(group)}select.value=String(state.parsha)}
+function buildPicker(){const panel=$('parsha-panel');panel.replaceChildren();for(const [book,label] of Object.entries(bookNames)){const sec=document.createElement('div');sec.className='sefer-section';const head=document.createElement('div');head.className='sefer-head';head.textContent=label;sec.append(head);const grid=document.createElement('div');grid.className='parsha-grid';for(const p of data.filter(p=>p.book===book)){const b=document.createElement('button');b.className='parsha-chip'+(p.id===state.parsha?' current':'');b.textContent=p.name;if(weekly.includes(p.id)){const badge=document.createElement('span');badge.className='week-dot';badge.textContent='השבוע';b.append(' ',badge)}b.onclick=()=>{panel.hidden=true;$('parshaButton').setAttribute('aria-expanded','false');selectParsha(p.id)};grid.append(b)}sec.append(grid);panel.append(sec)}}
 function updateWeek(){let w;try{w=window.TmidusCalendar.thisWeek(new Date())}catch(e){return}weekly=w.names.map(name=>data.find(p=>p.english===name)?.id).filter(Boolean);buildPicker();syncControls()}
 function scheduleWeekRefresh(){const now=new Date(),next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);setTimeout(()=>{if(data.length)updateWeek();scheduleWeekRefresh()},Math.max(1000,next-now+50))}
-$('parsha').onchange=e=>selectParsha(Number(e.target.value));
+$('parshaButton').onclick=()=>{const panel=$('parsha-panel');panel.hidden=!panel.hidden;$('parshaButton').setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden){buildPicker();const cur=panel.querySelector('.parsha-chip.current');if(cur)cur.scrollIntoView({block:'center'})}};
 for(const mode of ['mikra','targum','rashi'])$(mode).onclick=()=>selectMode(mode);
 $('aliyahSelect').onchange=e=>navigate(Number(e.target.value));
 $('smaller').onclick=()=>zoom(-2);$('larger').onclick=()=>zoom(2);

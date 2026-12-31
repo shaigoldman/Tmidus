@@ -14,3 +14,14 @@
 .bookmark-go{flex:1;text-align:right;background:none;border:none;font-size:17px;cursor:pointer;padding:8px 4px}
 .bookmark-del{background:none;border:none;color:#a33;font-size:16px;cursor:pointer;padding:8px}
 .bookmark-empty{text-align:center;color:#666}
+
+#parshaButton{background:none;border:none;font-size:22px;font-weight:600;cursor:pointer;color:inherit;padding:6px 10px}
+#parshaButton .chev{font-size:15px;color:#888}
+.parsha-panel{max-height:65vh;overflow:auto;padding:10px 14px 16px;background:#fbfaf7;border-bottom:1px solid #e3e0d5}
+.sefer-section{margin-bottom:14px}
+.sefer-head{font-size:15px;font-weight:700;color:#243d37;letter-spacing:.04em;margin:8px 2px;border-bottom:2px solid #243d37;padding-bottom:3px}
+.parsha-grid{display:flex;flex-wrap:wrap;gap:7px}
+.parsha-chip{background:#fff;border:1px solid #d8d4c6;border-radius:999px;padding:7px 14px;font-size:17px;cursor:pointer;color:#243d37}
+.parsha-chip.current{background:#243d37;color:#f7f6f1;border-color:#243d37;font-weight:700}
+.week-dot{background:#dcebdd;color:#2c5f3a;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}
+.parsha-chip.current .week-dot{background:#f7f6f1}
