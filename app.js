@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id), STORE='tmidus-v3', V2='tmidus-v2', V1='tmidus-v1';
 const names=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שביעי'];
-const bookNames={Genesis:'בראשית',Exodus:'שמות',Leviticus:'ויקרא',Numbers:'במדבר',Deuteronomy:'דברים'};
+const bookNames={Genesis:'ספר בראשית',Exodus:'ספר שמות',Leviticus:'ספר ויקרא',Numbers:'ספר במדבר',Deuteronomy:'ספר דברים'};
 let data=[],rashi={},weekly=[],state={parsha:1,aliyah:0,mode:'mikra',trup:false,size:32,position:null,completed:{},legacyMarks:null,bookmarks:[]};
 let suppressCenter=false,frame=0,restoreToken=0,highlighted=null,fragments=null;
 try{let saved=JSON.parse(localStorage.getItem(STORE)||'null');if(!saved){let old=JSON.parse(localStorage.getItem(V2)||'null');if(old)saved={...old,mode:old.step===2?'targum':'mikra'};else{old=JSON.parse(localStorage.getItem(V1)||'null');if(old)saved={parsha:old.parsha,aliyah:old.aliyah,trup:old.trup,position:old.verse,legacyMarks:old.marks||{}}}}if(saved&&typeof saved==='object')state={...state,...saved}}catch(e){}
