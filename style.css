@@ -41,3 +41,5 @@
 #pasuk-english{font-size:17px;line-height:1.55;color:#444;margin-top:12px;direction:ltr;text-align:left;font-family:Georgia,serif}
 
 .laaz{cursor:pointer;text-decoration:underline dotted #b07a2c;text-underline-offset:4px;color:#7a5210;font-weight:600}
+
+.bottom{position:fixed}.eta{position:absolute;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));font-size:13px;color:#637a68;direction:ltr;white-space:nowrap}
