@@ -43,3 +43,16 @@
 .laaz{cursor:pointer;text-decoration:underline dotted #b07a2c;text-underline-offset:4px;color:#7a5210;font-weight:600}
 
 .bottom{position:fixed}.eta{position:absolute;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));font-size:13px;color:#637a68;direction:ltr;white-space:nowrap}
+
+#timer-bar{position:fixed;top:calc(58px + 8px);left:50%;transform:translateX(-50%);z-index:6;background:#243d37;color:#f7f6f1;border-radius:999px;padding:8px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25);direction:ltr}
+#timer-bar[hidden]{display:none}
+#timer-clock{font-size:20px;font-variant-numeric:tabular-nums}
+#timerStop{background:#f7f6f1;color:#243d37;border:0;border-radius:999px;padding:6px 14px;font-size:16px;cursor:pointer}
+body.timing .segmented,body.timing #addBookmark,body.timing #openBookmarks{visibility:hidden}
+#rate-confirm{position:fixed;inset:0;background:rgba(20,30,26,.55);z-index:51;display:flex;align-items:center;justify-content:center;padding:20px}
+#rate-confirm[hidden]{display:none}
+#rate-text{font-size:19px;line-height:1.6;text-align:center}
+.rate-actions{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.rate-actions button{border:0;border-radius:9px;padding:10px 18px;font-size:17px;cursor:pointer}
+#rateSet{background:#315b4c;color:#fff}
+#rateDiscard{background:#e7e2d4;color:#243d37}
